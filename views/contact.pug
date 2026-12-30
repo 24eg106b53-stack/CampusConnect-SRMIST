@@ -1,0 +1,82 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") Contact Us
+      h2.font-serif.fw-bold.mb-1 Contact CampusConnect
+      p.text-light.opacity-75.mb-0 Reach out to the SRMIST Kattankulathur academic events desk or technical support team.
+
+  section.py-5
+    .container
+      .row.g-4
+        .col-lg-5
+          .cc-card.p-4.h-100
+            h4.font-serif.fw-bold.text-srm.mb-4 Campus Information
+            ul.list-unstyled.mb-4
+              li.d-flex.gap-3.mb-3
+                i.bi.bi-geo-alt-fill.fs-5.text-srm
+                div
+                  .fw-bold Address
+                  .small.text-muted= university.address
+              li.d-flex.gap-3.mb-3
+                i.bi.bi-telephone-fill.fs-5.text-srm
+                div
+                  .fw-bold Phone
+                  .small.text-muted= university.phone
+              li.d-flex.gap-3.mb-3
+                i.bi.bi-envelope-fill.fs-5.text-srm
+                div
+                  .fw-bold Email
+                  .small.text-muted= university.email
+              li.d-flex.gap-3
+                i.bi.bi-clock-fill.fs-5.text-srm
+                div
+                  .fw-bold Office Hours
+                  .small.text-muted Mon – Fri: 09:00 AM – 05:00 PM IST
+            .bg-light.rounded-3.p-3.small.text-muted
+              strong Tip:
+              |  For questions about a specific workshop or hackathon, visit its Event Details page to email the faculty coordinator directly.
+
+        .col-lg-7
+          .cc-card.p-4.p-lg-5
+            if submitted
+              .alert.alert-success
+                h5.fw-bold.mb-1
+                  i.bi.bi-check-circle-fill.me-2
+                  | Message Sent Successfully
+                p.small.mb-0 Thank you, #{formData.name}. Your inquiry has been logged under reference <strong>#{referenceId}</strong>. Our team will reply to #{formData.email}.
+              a.btn.btn-outline-srm(href="/contact") Send Another Inquiry
+            else
+              h4.font-serif.fw-bold.text-srm.mb-3 Send an Inquiry
+              if errors && errors.length
+                .alert.alert-danger.small
+                  ul.mb-0
+                    each err in errors
+                      li= err
+              form(action="/contact", method="POST")
+                .row.g-3
+                  .col-md-6
+                    label.form-label.fw-semibold(for="cName") Full Name *
+                    input#cName.form-control(type="text", name="name", value=formData.name || '', required)
+                  .col-md-6
+                    label.form-label.fw-semibold(for="cEmail") Email Address *
+                    input#cEmail.form-control(type="email", name="email", value=formData.email || '', required)
+                  .col-12
+                    label.form-label.fw-semibold(for="cDept") Department / Category
+                    select#cDept.form-select(name="department")
+                      option(value="General Inquiry") General Inquiry
+                      option(value="Event Registration Help") Event Registration Help
+                      option(value="Proposal for New Event") Proposal for New Event
+                      option(value="Academic Calendar & OD") Academic Calendar &amp; OD
+                      option(value="Technical Support") Technical Support
+                  .col-12
+                    label.form-label.fw-semibold(for="cMessage") Message *
+                    textarea#cMessage.form-control(name="message", rows="5", placeholder="How can we help you?", required)= formData.message || ''
+                  .col-12
+                    button.btn.btn-srm-primary.btn-lg(type="submit")
+                      i.bi.bi-send.me-2
+                      | Submit Inquiry

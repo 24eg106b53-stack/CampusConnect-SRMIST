@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") News &amp; Announcements
+      h2.font-serif.fw-bold.mb-1 News &amp; University Announcements
+      p.text-light.opacity-75.mb-0 Official academic notices, workshop launches, deadline reminders, and campus updates from SRMIST.
+
+  section.py-5
+    .container
+      .d-flex.flex-wrap.gap-2.mb-4
+        each cat in categories
+          a.btn.btn-sm(href=cat === 'All' ? '/announcements' : `/announcements?category=${encodeURIComponent(cat)}`, class=selectedCategory === cat ? 'btn-srm-primary' : 'btn-outline-srm')= cat
+
+      .row.g-4
+        each item in announcements
+          .col-md-6
+            .cc-card.cc-card-hover.p-4.h-100.d-flex.flex-column
+              .d-flex.justify-content-between.align-items-center.mb-2
+                .d-flex.gap-2.align-items-center
+                  span.badge.badge-category= item.category
+                  if item.priority === 'Featured'
+                    span.badge.bg-warning.text-dark Featured
+                  else if item.priority === 'High'
+                    span.badge.bg-danger Important
+                small.text-muted= item.date
+              h5.fw-bold.text-srm.mb-2= item.title
+              p.text-muted.small.mb-4.flex-grow-1= item.summary
+              a.btn.btn-sm.btn-outline-srm.align-self-start(href=item.link) Open Related Page &rarr;

@@ -1,0 +1,47 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") About Us
+      h2.font-serif.fw-bold.mb-1 About SRMIST &amp; CampusConnect
+      p.text-light.opacity-75.mb-0 Learn about SRM Institute of Science and Technology, Kattankulathur, and the vision behind CampusConnect.
+
+  section.py-5
+    .container
+      .row.g-4.align-items-center.mb-5
+        .col-lg-6
+          img.img-fluid.rounded-4.shadow(src="/images/campus-hero.jpg", alt="SRMIST Kattankulathur Tech Park Campus")
+        .col-lg-6
+          span.text-uppercase.fw-bold.small.text-gold-dark(style="letter-spacing:1px;") Excellence in Education
+          h3.font-serif.fw-bold.text-srm.mt-1.mb-3= university.name
+          p.text-secondary.lh-lg Spanning over 250 acres at Kattankulathur near Chennai, SRMIST is one of India's leading multidisciplinary research universities offering undergraduate, postgraduate, and doctoral programmes across Engineering &amp; Technology, Medicine &amp; Health Sciences, Science &amp; Humanities, Management, Law, and Architecture.
+          p.text-secondary.lh-lg.mb-4
+            strong CampusConnect
+            |  unifies every workshop, hackathon, IEEE seminar, guest lecture, academic calendar milestone, and student registration into a single modern, responsive portal—replacing scattered noticeboards and manual spreadsheets.
+          .row.g-3
+            each stat in university.stats
+              .col-6
+                .bg-white.border.rounded-3.p-3.text-center
+                  .fw-bold.fs-4.text-srm= stat.value
+                  .small.text-muted= stat.label
+
+      .row.g-4
+        .col-md-4
+          .cc-card.p-4.h-100
+            .community-icon-wrap.mb-3: i.bi.bi-eye-fill
+            h5.fw-bold.text-srm Vision
+            p.small.text-muted.mb-0 To emerge as a world-class university known for academic rigor, interdisciplinary innovation, and seamless digital student experiences.
+        .col-md-4
+          .cc-card.p-4.h-100
+            .community-icon-wrap.mb-3: i.bi.bi-bullseye
+            h5.fw-bold.text-srm Mission
+            p.small.text-muted.mb-0 Empower learners through hands-on workshops, global research collaborations, industry-aligned certifications, and transparent campus systems.
+        .col-md-4
+          .cc-card.p-4.h-100
+            .community-icon-wrap.mb-3: i.bi.bi-building-check
+            h5.fw-bold.text-srm Iconic Infrastructure
+            p.small.text-muted.mb-0 Home to the multi-story SRM Tech Park, TP Ganesan Auditorium, automated Central Library, and specialized AI &amp; Robotics research labs.

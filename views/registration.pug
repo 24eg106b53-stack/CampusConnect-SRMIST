@@ -1,0 +1,158 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item: a(href="/events") Academic Events
+          li.breadcrumb-item.active(aria-current="page") Student Registration
+      h2.font-serif.fw-bold.mb-1 Student Event Registration
+      p.text-light.opacity-75.mb-0 Register online for SRMIST workshops, hackathons, seminars, guest lectures, and certification programmes.
+
+  section.py-5
+    .container
+      .row.g-4
+        // Event Selection & Summary Column
+        .col-lg-5
+          .cc-card.p-4.mb-4
+            label.form-label.fw-bold.text-srm(for="eventSwitcher") Select Academic Event
+            select#eventSwitcher.form-select.mb-2(name="eventSwitcher")
+              each evt in events
+                option(value=evt.id, selected=selectedEvent && evt.id === selectedEvent.id)= `[${evt.status.toUpperCase()}] ${evt.name} (${evt.id})`
+            small.text-muted Changing the event automatically loads its live details and registration status.
+
+          if selectedEvent
+            .cc-card.overflow-hidden
+              img.event-thumb(src=selectedEvent.image, alt=selectedEvent.name)
+              .p-4
+                .d-flex.justify-content-between.align-items-center.mb-2
+                  span.badge.badge-category= selectedEvent.category
+                  span.badge(class=selectedEvent.status === 'Open' ? 'badge-open' : 'badge-closed')= `Registration ${selectedEvent.status}`
+                h5.fw-bold.text-srm.mb-2= selectedEvent.name
+                p.small.text-muted.mb-3= selectedEvent.description
+                ul.list-unstyled.small.mb-3
+                  li.mb-1
+                    i.bi.bi-hash.text-srm.me-2
+                    strong= selectedEvent.id
+                  li.mb-1
+                    i.bi.bi-calendar-event.text-srm.me-2
+                    | #{selectedEvent.displayDate} · #{selectedEvent.time}
+                  li.mb-1
+                    i.bi.bi-geo-alt.text-srm.me-2
+                    | #{selectedEvent.venue}
+                  li.mb-1
+                    i.bi.bi-building.text-srm.me-2
+                    | #{selectedEvent.department}
+                  li.mb-1
+                    i.bi.bi-people.text-srm.me-2
+                    | Capacity: #{selectedEvent.capacity} Seats
+                  li
+                    i.bi.bi-clock-history.text-danger.me-2
+                    | Deadline: #{selectedEvent.displayDeadline}
+                a.btn.btn-sm.btn-outline-srm(href=`/events/${selectedEvent.id}`) View Full Event Details &rarr;
+
+        // Conditional Registration Form / Closed Message / Confirmation Receipt
+        .col-lg-7
+          if confirmation
+            .cc-card.p-4.p-lg-5.border-success
+              .text-center.mb-4
+                .d-inline-flex.align-items-center.justify-content-center.rounded-circle.bg-success.bg-opacity-10.text-success.mb-3(style="width:72px;height:72px;")
+                  i.bi.bi-check-lg.fs-1
+                h3.font-serif.fw-bold.text-success Registration Confirmed!
+                p.text-muted.mb-0 Your seat has been registered on CampusConnect for SRMIST. Save your confirmation reference below.
+              .bg-light.rounded-3.p-4.mb-4
+                .row.g-3.small
+                  .col-sm-6
+                    .text-muted Reference ID
+                    .fw-bold.text-srm.fs-6= confirmation.referenceId
+                  .col-sm-6
+                    .text-muted Submitted At
+                    .fw-semibold= confirmation.submittedAt
+                  .col-sm-6
+                    .text-muted Student Name
+                    .fw-semibold= confirmation.studentName
+                  .col-sm-6
+                    .text-muted Register / Hall-Ticket No.
+                    .fw-semibold= confirmation.registerNumber
+                  .col-sm-6
+                    .text-muted Department
+                    .fw-semibold= confirmation.department
+                  .col-sm-6
+                    .text-muted University Email
+                    .fw-semibold= confirmation.email
+                  .col-12
+                    .text-muted Registered Academic Event
+                    .fw-bold.text-srm= `${confirmation.event.name} (${confirmation.event.id})`
+                    .text-muted= `${confirmation.event.displayDate} · ${confirmation.event.time} · ${confirmation.event.venue}`
+              .d-flex.flex-wrap.gap-2.justify-content-center
+                button.btn.btn-srm-primary(type="button", onclick="window.print()")
+                  i.bi.bi-printer.me-2
+                  | Print Receipt
+                a.btn.btn-outline-srm(href="/events") Browse More Events
+                a.btn.btn-outline-secondary(href="/") Return Home
+
+          else if selectedEvent && selectedEvent.status === 'Closed'
+            .cc-card.p-4.p-lg-5.text-center
+              .d-inline-flex.align-items-center.justify-content-center.rounded-circle.bg-danger.bg-opacity-10.text-danger.mb-3(style="width:76px;height:76px;")
+                i.bi.bi-lock-fill.fs-2
+              h3.font-serif.fw-bold.text-danger.mb-2 Registration Is Closed
+              p.text-muted.mx-auto.mb-4(style="max-width: 480px;")
+                | Online registration for 
+                strong= selectedEvent.name
+                |  (#{selectedEvent.id}) is currently closed because the deadline (#{selectedEvent.displayDeadline}) has passed or the maximum capacity of #{selectedEvent.capacity} seats has been reached.
+              .d-flex.flex-wrap.justify-content-center.gap-2
+                a.btn.btn-srm-primary(href="/events?status=Open") Explore Open Events
+                a.btn.btn-outline-srm(href="/announcements") Check Batch Updates
+                a.btn.btn-outline-secondary(href="/contact") Contact Coordinator
+
+          else if selectedEvent && selectedEvent.status === 'Open'
+            .cc-card.p-4.p-lg-5
+              h4.font-serif.fw-bold.text-srm.mb-1 Complete Your Registration
+              p.small.text-muted.mb-4 Registering for <strong>#{selectedEvent.name}</strong> (#{selectedEvent.id}). All fields marked * are required.
+
+              if errors && errors.length
+                .alert.alert-danger
+                  strong.d-block.mb-1 Please correct the following:
+                  ul.mb-0.small
+                    each err in errors
+                      li= err
+
+              form(action=`/registration/${selectedEvent.id}`, method="POST")
+                input(type="hidden", name="eventId", value=selectedEvent.id)
+                .row.g-3
+                  .col-md-6
+                    label.form-label.fw-semibold(for="studentName") Student Full Name *
+                    input#studentName.form-control(type="text", name="studentName", value=formData.studentName || '', placeholder="e.g., Aarav Natarajan", required)
+                  .col-md-6
+                    label.form-label.fw-semibold(for="registerNumber") Register / Hall-Ticket Number *
+                    input#registerNumber.form-control(type="text", name="registerNumber", value=formData.registerNumber || '', placeholder="e.g., RA2311003010123", required)
+                  .col-md-6
+                    label.form-label.fw-semibold(for="department") Department / Programme *
+                    select#department.form-select(name="department", required)
+                      option(value="") Select department...
+                      each dept in university.departments
+                        option(value=dept.name, selected=formData.department === dept.name)= `${dept.code} — ${dept.name}`
+                  .col-md-6
+                    label.form-label.fw-semibold(for="yearOfStudy") Year of Study
+                    select#yearOfStudy.form-select(name="yearOfStudy")
+                      option(value="I Year") I Year
+                      option(value="II Year", selected=formData.yearOfStudy === 'II Year') II Year
+                      option(value="III Year", selected=!formData.yearOfStudy || formData.yearOfStudy === 'III Year') III Year
+                      option(value="IV Year", selected=formData.yearOfStudy === 'IV Year') IV Year
+                      option(value="PG / PhD", selected=formData.yearOfStudy === 'PG / PhD') PG / PhD
+                  .col-md-6
+                    label.form-label.fw-semibold(for="email") Official Email Address *
+                    input#email.form-control(type="email", name="email", value=formData.email || '', placeholder="student@srmist.edu.in", required)
+                  .col-md-6
+                    label.form-label.fw-semibold(for="phone") Mobile Number (Optional)
+                    input#phone.form-control(type="tel", name="phone", value=formData.phone || '', placeholder="+91 98765 43210")
+                  .col-12
+                    .form-check.mt-2
+                      input#confirmCheck.form-check-input(type="checkbox", required)
+                      label.form-check-label.small.text-muted(for="confirmCheck") I confirm that the details entered match my SRMIST student ID card and agree to abide by event guidelines.
+                  .col-12.pt-2
+                    button.btn.btn-srm-primary.btn-lg.w-100(type="submit")
+                      i.bi.bi-check2-circle.me-2
+                      | Submit Registration for #{selectedEvent.id}

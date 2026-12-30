@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="SRM CampusConnect Crest">
+  <defs>
+    <linearGradient id="srmBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B3C74"/>
+      <stop offset="100%" stop-color="#062244"/>
+    </linearGradient>
+    <linearGradient id="srmGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5C443"/>
+      <stop offset="100%" stop-color="#C89310"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#srmBlue)" stroke="url(#srmGold)" stroke-width="5"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(245,196,67,0.55)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- Shield -->
+  <path d="M60 20 L84 29 L84 57 C84 74 73 86 60 93 C47 86 36 74 36 57 L36 29 Z" fill="#0F4C8E" stroke="url(#srmGold)" stroke-width="2.5"/>
+  <!-- Open book -->
+  <path d="M44 58 C50 54 56 54 60 58 C64 54 70 54 76 58 L76 72 C70 68 64 68 60 72 C56 68 50 68 44 72 Z" fill="#FFFFFF"/>
+  <line x1="60" y1="58" x2="60" y2="72" stroke="#0B3C74" stroke-width="1.8"/>
+  <!-- Rising star / innovation node -->
+  <polygon points="60,29 63,37 72,37 65,42 67,50 60,45 53,50 55,42 48,37 57,37" fill="url(#srmGold)"/>
+  <!-- Bottom ribbon text -->
+  <text x="60" y="103" text-anchor="middle" fill="#F5C443" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">SRMIST</text>
+</svg>

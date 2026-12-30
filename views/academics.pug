@@ -1,0 +1,32 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") Academics
+      h2.font-serif.fw-bold.mb-1 Academics &amp; Departments
+      p.text-light.opacity-75.mb-0 Explore SRMIST Kattankulathur schools, departments, and specialized academic focus areas.
+
+  section.py-5
+    .container
+      .row.g-4
+        each dept in university.departments
+          .col-md-6.col-lg-4
+            .cc-card.cc-card-hover.p-4.h-100.d-flex.flex-column
+              .d-flex.justify-content-between.align-items-center.mb-3
+                span.badge.bg-srm.px-3.py-2= dept.code
+                small.text-muted= dept.building
+              h5.fw-bold.text-srm.mb-1= dept.name
+              p.small.text-muted.mb-2= dept.faculty
+              p.small.mb-3
+                i.bi.bi-person-workspace.text-srm.me-2
+                | HOD: #{dept.head}
+              .mt-auto
+                .small.fw-semibold.text-muted.mb-2 Key Specializations
+                .d-flex.flex-wrap.gap-1.mb-3
+                  each tag in dept.highlights
+                    span.badge.badge-category= tag
+                a.btn.btn-sm.btn-outline-srm.w-100(href=`/events?q=${encodeURIComponent(dept.name)}`) View Department Events

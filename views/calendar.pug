@@ -1,0 +1,89 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") Academic Calendar
+      .d-flex.flex-wrap.justify-content-between.align-items-end.gap-3
+        div
+          h2.font-serif.fw-bold.mb-1 Academic Calendar 2025–2026
+          p.text-light.opacity-75.mb-0 Odd &amp; Even Semester schedules, cycle tests, university exams, holidays, and CampusConnect events at SRMIST.
+        a.btn.btn-gold(href="/calendar/export.ics")
+          i.bi.bi-download.me-2
+          | Download Calendar (.ics)
+
+  section.py-5
+    .container
+      // Interactive Month Calendar + Selected Day Details
+      .row.g-4.mb-5
+        .col-lg-8
+          .cc-card.p-4
+            .d-flex.justify-content-between.align-items-center.mb-3
+              button#calPrevBtn.btn.btn-sm.btn-outline-srm(type="button")
+                i.bi.bi-chevron-left
+                |  Prev
+              h4#calMonthLabel.font-serif.fw-bold.text-srm.mb-0 January 2026
+              button#calNextBtn.btn.btn-sm.btn-outline-srm(type="button")
+                | Next 
+                i.bi.bi-chevron-right
+            .d-flex.flex-wrap.gap-2.mb-3
+              span.badge.badge-cal-Academic Academic
+              span.badge.badge-cal-Examination Examination
+              span.badge.badge-cal-Event Event
+              span.badge.badge-cal-Registration Registration Deadline
+              span.badge.badge-cal-Holiday Holiday
+            #interactiveCalendar.calendar-grid
+
+        .col-lg-4
+          .cc-card.p-4.h-100
+            h5.fw-bold.text-srm.mb-3
+              i.bi.bi-info-circle.me-2
+              | Selected Day Schedule
+            #calDayDetails
+              p.text-muted.small Click any highlighted date on the calendar to view event or examination details.
+
+      // Filterable Milestone Table
+      .cc-card.p-4
+        .d-flex.flex-wrap.justify-content-between.align-items-center.gap-3.mb-4
+          h4.font-serif.fw-bold.text-srm.mb-0 Complete Semester Schedule
+          form.d-flex.flex-wrap.gap-2(action="/calendar", method="GET")
+            select.form-select.form-select-sm(name="semester", style="width: auto;")
+              option(value="All", selected=selectedSemester === 'All') All Semesters
+              option(value="Odd", selected=selectedSemester === 'Odd') Odd Sem (Jul–Dec 2025)
+              option(value="Even", selected=selectedSemester === 'Even') Even Sem (Jan–May 2026)
+            select.form-select.form-select-sm(name="type", style="width: auto;")
+              each t in types
+                option(value=t, selected=selectedType === t)= t
+            button.btn.btn-sm.btn-srm-primary(type="submit") Apply
+
+        .table-responsive
+          table.table.table-hover.align-middle.mb-0
+            thead.table-light
+              tr
+                th Date(s)
+                th Semester
+                th Category
+                th Milestone / Event
+                th Description
+                th.text-end Action
+            tbody
+              each entry in entries
+                tr
+                  td.text-nowrap.fw-semibold.small= entry.endDate && entry.endDate !== entry.date ? `${entry.date} → ${entry.endDate}` : entry.date
+                  td.small= entry.semester
+                  td
+                    span.badge(class=`badge-cal-${entry.type}`)= entry.type
+                  td.fw-semibold.text-srm= entry.title
+                  td.small.text-muted= entry.description
+                  td.text-end
+                    if entry.link
+                      a.btn.btn-sm.btn-outline-srm(href=entry.link) View
+                    else
+                      span.small.text-muted —
+
+block scripts
+  script.
+    window.__CALENDAR_ENTRIES__ = !{JSON.stringify(allEntries)};

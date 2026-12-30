@@ -1,0 +1,119 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item: a(href="/events") Academic Events
+          li.breadcrumb-item.active(aria-current="page")= event.id
+      .d-flex.flex-wrap.align-items-center.gap-2.mb-2
+        span.badge.bg-light.text-srm= event.id
+        span.badge.badge-category= event.category
+        span.badge(class=event.status === 'Open' ? 'badge-open' : 'badge-closed')= `Registration ${event.status}`
+      h2.font-serif.fw-bold.mb-1= event.name
+      p.text-light.opacity-75.mb-0 Organized by #{event.department} · #{university.shortName} Kattankulathur
+
+  section.py-5
+    .container
+      .row.g-4
+        // Main Details Column
+        .col-lg-8
+          .cc-card.overflow-hidden.mb-4
+            img.event-hero-img(src=event.image, alt=event.name)
+            .p-4.p-lg-5
+              h4.fw-bold.text-srm.mb-3 About This Event
+              p.text-secondary.lh-lg= event.description
+              if event.highlights && event.highlights.length
+                h5.fw-bold.text-srm.mt-4.mb-3 Key Highlights &amp; Takeaways
+                ul.list-group.list-group-flush
+                  each h in event.highlights
+                    li.list-group-item.px-0.d-flex.align-items-start.gap-2
+                      i.bi.bi-check-circle-fill.text-success.mt-1
+                      span= h
+
+          // Coordinator Info Card
+          .cc-card.p-4
+            h5.fw-bold.text-srm.mb-3
+              i.bi.bi-person-badge.me-2
+              | Event Coordinator
+            .d-flex.flex-wrap.align-items-center.justify-content-between.gap-3
+              div
+                .fw-bold.fs-6= event.coordinator
+                .small.text-muted= `${event.department}, ${university.name}`
+                .small.text-muted
+                  i.bi.bi-envelope.me-1
+                  | #{event.coordinatorEmail}
+              a.btn.btn-outline-srm.btn-sm(href=`mailto:${event.coordinatorEmail}`)
+                i.bi.bi-envelope.me-1
+                | Email Coordinator
+
+        // Sticky Sidebar Summary Card
+        .col-lg-4
+          .cc-card.p-4.sticky-lg-top(style="top: 84px;")
+            h5.fw-bold.text-srm.mb-3 Event Information
+            ul.list-unstyled.mb-4
+              li.d-flex.justify-content-between.py-2.border-bottom
+                span.text-muted.small Event ID
+                strong.small= event.id
+              li.d-flex.justify-content-between.py-2.border-bottom
+                span.text-muted.small Category
+                strong.small= event.category
+              li.d-flex.justify-content-between.py-2.border-bottom
+                span.text-muted.small Date
+                strong.small= event.displayDate
+              li.d-flex.justify-content-between.py-2.border-bottom
+                span.text-muted.small Time
+                strong.small.text-end= event.time
+              li.d-flex.justify-content-between.py-2.border-bottom
+                span.text-muted.small Venue
+                strong.small.text-end(style="max-width: 190px;")= event.venue
+              li.d-flex.justify-content-between.py-2.border-bottom
+                span.text-muted.small Registration Deadline
+                strong.small.text-danger= event.displayDeadline
+              li.d-flex.justify-content-between.py-2.border-bottom
+                span.text-muted.small Maximum Capacity
+                strong.small= `${event.capacity} Seats`
+              li.d-flex.justify-content-between.py-2
+                span.text-muted.small Status
+                span.badge(class=event.status === 'Open' ? 'badge-open' : 'badge-closed')= event.status
+
+            // Capacity Progress
+            .mb-4
+              .d-flex.justify-content-between.small.mb-1
+                span.fw-semibold Seat Availability
+                span.text-muted= `${seatsLeft} seats left (${fillPercent}% full)`
+              .progress(style="height: 8px;")
+                .progress-bar(role="progressbar", style=`width: ${fillPercent}%`, class=event.status === 'Open' ? 'bg-srm' : 'bg-danger', aria-valuenow=fillPercent, aria-valuemin="0", aria-valuemax="100")
+
+            if event.status === 'Open'
+              .d-grid.gap-2
+                a.btn.btn-srm-primary.btn-lg(href=`/registration/${event.id}`)
+                  i.bi.bi-pencil-square.me-2
+                  | Register Now
+                a.btn.btn-outline-srm(href="/calendar")
+                  i.bi.bi-calendar3.me-2
+                  | Check Academic Calendar
+            else
+              .alert.alert-danger.small.mb-3
+                i.bi.bi-lock-fill.me-2
+                | Registration for this event is currently closed. Check upcoming events for open programmes.
+              .d-grid.gap-2
+                a.btn.btn-outline-danger(href=`/registration/${event.id}`) View Registration Status
+                a.btn.btn-outline-srm(href="/events?status=Open") Browse Open Events
+
+      // Related Events
+      if relatedEvents && relatedEvents.length
+        .mt-5
+          h4.font-serif.fw-bold.text-srm.mb-4 Other Upcoming Events
+          .row.g-4
+            each rel in relatedEvents
+              .col-md-4
+                .cc-card.cc-card-hover.p-4.h-100
+                  .d-flex.justify-content-between.align-items-center.mb-2
+                    span.badge.badge-category= rel.category
+                    span.badge(class=rel.status === 'Open' ? 'badge-open' : 'badge-closed')= rel.status
+                  h6.fw-bold.text-srm= rel.name
+                  p.small.text-muted.mb-3 #{rel.displayDate} · #{rel.venue}
+                  a.btn.btn-sm.btn-outline-srm(href=`/events/${rel.id}`) View Details &rarr;

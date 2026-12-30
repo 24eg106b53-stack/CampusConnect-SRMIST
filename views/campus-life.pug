@@ -1,0 +1,39 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") Campus Life
+      h2.font-serif.fw-bold.mb-1 Campus Life at Kattankulathur
+      p.text-light.opacity-75.mb-0 A vibrant residential township uniting academics, culture, libraries, auditoriums, clubs, and innovation.
+
+  section.py-5
+    .container
+      .row.g-4.mb-5
+        .col-md-6
+          .cc-card.h-100.overflow-hidden
+            img.event-thumb(src="/images/campus-life-library.jpg", alt="SRMIST Central Library Atrium", style="height:260px;")
+            .p-4
+              h4.font-serif.fw-bold.text-srm Central Library &amp; Study Commons
+              p.small.text-muted.mb-0 Multi-story automated library offering vast technical volumes, IEEE/Springer digital access, collaborative discussion pods, and extended hours during cycle test weeks.
+        .col-md-6
+          .cc-card.h-100.overflow-hidden
+            img.event-thumb(src="/images/auditorium-seminar.jpg", alt="TP Ganesan Auditorium", style="height:260px;")
+            .p-4
+              h4.font-serif.fw-bold.text-srm TP Ganesan Auditorium
+              p.small.text-muted.mb-0 Iconic air-conditioned indoor auditorium hosting convocations, international conferences, keynote guest lectures, and flagship festivals like Aaruush and Milan.
+        .col-md-6
+          .cc-card.h-100.overflow-hidden
+            img.event-thumb(src="/images/tech-workshop.jpg", alt="Tech Park Computer Laboratories", style="height:260px;")
+            .p-4
+              h4.font-serif.fw-bold.text-srm SRM Tech Park &amp; Labs
+              p.small.text-muted.mb-0 High-capacity computing labs, innovation hubs, and coding club spaces powering hackathons, MERN bootcamps, and placement drives year-round.
+        .col-md-6
+          .cc-card.h-100.overflow-hidden
+            img.event-thumb(src="/images/research-lab.jpg", alt="Robotics and AI Innovation Lab", style="height:260px;")
+            .p-4
+              h4.font-serif.fw-bold.text-srm Technical Clubs &amp; Societies
+              p.small.text-muted.mb-0 Active chapters of IEEE, ACM, Google Developer Groups, SRM Robotics Society, and Entrepreneurship Cell fostering peer-led engineering excellence.

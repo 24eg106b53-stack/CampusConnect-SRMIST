@@ -1,0 +1,59 @@
+footer.srm-footer.mt-5
+  .container.py-5
+    .row.g-4
+      .col-lg-3.col-md-6
+        .d-flex.align-items-center.gap-2.mb-3
+          img(src="/images/srm-campusconnect-logo.svg", alt="SRMIST", width="44", height="44")
+          div
+            .fw-bold.text-white CampusConnect
+            small.text-gold SRMIST Kattankulathur
+        p.small.text-light.opacity-75.mb-3 A centralized platform for SRMIST academic events, workshops, hackathons, announcements, academic calendar, and online student registrations.
+        .d-flex.gap-2
+          a.social-icon(href="https://www.srmist.edu.in", target="_blank", rel="noopener", aria-label="Official Website")
+            i.bi.bi-globe
+          a.social-icon(href="/announcements", aria-label="Announcements")
+            i.bi.bi-megaphone
+          a.social-icon(href="/calendar", aria-label="Calendar")
+            i.bi.bi-calendar3
+          a.social-icon(href="/contact", aria-label="Contact")
+            i.bi.bi-envelope
+      .col-lg-2.col-md-6
+        h6.footer-heading University
+        ul.list-unstyled.footer-links
+          li: a(href="/about") About SRMIST
+          li: a(href="/academics") Departments
+          li: a(href="/research") Research Centres
+          li: a(href="/campus-life") Campus Life
+      .col-lg-2.col-md-6
+        h6.footer-heading Academic Hub
+        ul.list-unstyled.footer-links
+          li: a(href="/events") Academic Events
+          li: a(href="/calendar") Academic Calendar
+          li: a(href="/announcements") News &amp; Notices
+          li: a(href="/registration") Student Registration
+      .col-lg-2.col-md-6
+        h6.footer-heading Resources
+        ul.list-unstyled.footer-links
+          li: a(href="/student-services") Student Services
+          li: a(href="/calendar/export.ics") Export Calendar (.ics)
+          li: a(href="/events/api/list") Events JSON Feed
+          li: a(href="/contact") Contact &amp; Helpdesk
+      .col-lg-3.col-md-6
+        h6.footer-heading Contact SRMIST
+        ul.list-unstyled.small.text-light.opacity-75.mb-0
+          li.mb-2
+            i.bi.bi-geo-alt-fill.text-gold.me-2
+            | #{university.address}
+          li.mb-2
+            i.bi.bi-telephone-fill.text-gold.me-2
+            | #{university.phone}
+          li.mb-2
+            i.bi.bi-envelope-fill.text-gold.me-2
+            | #{university.email}
+          li
+            i.bi.bi-link-45deg.text-gold.me-2
+            a.text-light.text-decoration-underline(href=university.website, target="_blank", rel="noopener") www.srmist.edu.in
+  .footer-bottom
+    .container.d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.py-3
+      small.text-light.opacity-75 &copy; #{currentYear} #{university.name} — CampusConnect Academic Engagement Portal.
+      small.text-light.opacity-75 Built with Node.js, Express.js, Pug &amp; Bootstrap 5 · Deployed on Netlify

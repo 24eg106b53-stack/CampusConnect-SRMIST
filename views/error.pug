@@ -1,0 +1,13 @@
+extends layout
+
+block content
+  section.py-5
+    .container
+      .cc-card.p-5.text-center.mx-auto(style="max-width: 640px;")
+        .display-1.fw-bold.text-srm.mb-2= statusCode || 404
+        h2.font-serif.fw-bold.mb-3= heading || 'Page Not Found'
+        p.text-muted.mb-4= message || 'The page or academic event you requested could not be found.'
+        .d-flex.flex-wrap.justify-content-center.gap-2
+          a.btn.btn-srm-primary(href=ctaLink || '/')= ctaText || 'Back to Home'
+          a.btn.btn-outline-srm(href="/events") Browse Academic Events
+          a.btn.btn-outline-secondary(href="/contact") Contact Support

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ANN-2026-001",
+    "title": "MERN Stack Development Workshop — Registrations Now Open",
+    "category": "Workshop",
+    "date": "05 Jan 2026",
+    "priority": "Featured",
+    "summary": "Students from all CET departments can now register online for the two-day Full-Stack MERN Workshop at Tech Park TP-402.",
+    "link": "/events/EVT-2026-001"
+  },
+  {
+    "id": "ANN-2026-002",
+    "title": "SRM AI & Agentic Innovation Hackathon — Apply by 02 Feb 2026",
+    "category": "Hackathon",
+    "date": "08 Jan 2026",
+    "priority": "Featured",
+    "summary": "Form teams of 2–4 and compete for INR 1,50,000 in prizes, cloud credits, and incubation mentorship at the Tech Park Innovation Centre.",
+    "link": "/events/EVT-2026-002"
+  },
+  {
+    "id": "ANN-2026-003",
+    "title": "Even Semester 2025–2026 Academic Calendar Published",
+    "category": "Academic",
+    "date": "02 Jan 2026",
+    "priority": "High",
+    "summary": "The revised Even Semester timetable covering cycle tests, symposium windows, holidays, and end-semester exams is live in the Academic Calendar.",
+    "link": "/calendar"
+  },
+  {
+    "id": "ANN-2026-004",
+    "title": "Research Methodology & IEEE Publishing Seminar Scheduled",
+    "category": "Seminar",
+    "date": "10 Jan 2026",
+    "priority": "Normal",
+    "summary": "Final-year UG, PG, and PhD scholars are encouraged to attend the IEEE publishing seminar at TP Ganesan Auditorium on 14 Feb 2026.",
+    "link": "/events/EVT-2026-003"
+  },
+  {
+    "id": "ANN-2026-005",
+    "title": "Cloud Architecture & DevOps Batch 1 Seats Filled",
+    "category": "Notice",
+    "date": "11 Jan 2026",
+    "priority": "Normal",
+    "summary": "Batch 1 registration for the Cloud & DevOps Certification Programme is now closed. Batch 2 dates will be announced in late March 2026.",
+    "link": "/events/EVT-2026-005"
+  },
+  {
+    "id": "ANN-2026-006",
+    "title": "Extended Central Library Hours During Cycle Test Weeks",
+    "category": "Campus Life",
+    "date": "12 Jan 2026",
+    "priority": "Normal",
+    "summary": "The Kattankulathur Central Library will remain open until 10:00 PM on weekdays throughout Cycle Test 1 and Cycle Test 2 windows.",
+    "link": "/campus-life"
+  }
+]

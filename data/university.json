@@ -1,0 +1,125 @@
+{
+  "name": "SRM Institute of Science and Technology",
+  "shortName": "SRMIST",
+  "portalName": "CampusConnect",
+  "portalTagline": "Academic Engagement & Event Registration Portal",
+  "campus": "Kattankulathur Main Campus",
+  "address": "SRM Nagar, Kattankulathur, Chengalpattu District, Chennai, Tamil Nadu – 603203",
+  "phone": "+91-44-27417000",
+  "email": "campusconnect@srmist.edu.in",
+  "website": "https://www.srmist.edu.in",
+  "stats": [
+    { "value": "52,000+", "label": "Students Enrolled" },
+    { "value": "3,200+", "label": "Faculty Members" },
+    { "value": "250+", "label": "Acres Green Campus" },
+    { "value": "140+", "label": "Annual Academic Events" }
+  ],
+  "departments": [
+    {
+      "code": "CSE",
+      "name": "Computer Science & Engineering",
+      "faculty": "College of Engineering & Technology",
+      "building": "Tech Park",
+      "head": "Dr. M. Pushpalatha",
+      "highlights": ["AI & Machine Learning", "Cloud & DevOps", "Cybersecurity", "Data Science"]
+    },
+    {
+      "code": "ECE",
+      "name": "Electronics & Communication Engineering",
+      "faculty": "College of Engineering & Technology",
+      "building": "Tech Park & Basic Engg. Block",
+      "head": "Dr. Shanthi Prince",
+      "highlights": ["VLSI Design", "Embedded Systems & IoT", "5G Wireless Networks", "Signal Processing"]
+    },
+    {
+      "code": "MECH",
+      "name": "Mechanical Engineering",
+      "faculty": "College of Engineering & Technology",
+      "building": "Mechanical Hangar & Block",
+      "head": "Dr. S. Prabhu",
+      "highlights": ["Robotics & Automation", "EV Powertrain", "CAD/CAM", "Thermal Engineering"]
+    },
+    {
+      "code": "BIO",
+      "name": "Biotechnology",
+      "faculty": "School of Bioengineering",
+      "building": "Bioengineering Block",
+      "head": "Dr. K. V. Radha",
+      "highlights": ["Genomics", "Biomedical Devices", "Bioinformatics", "Bioprocess Engg."]
+    },
+    {
+      "code": "MGMT",
+      "name": "Faculty of Management",
+      "faculty": "School of Management",
+      "building": "MBA Block",
+      "head": "Dr. C. Sundar",
+      "highlights": ["Business Analytics", "FinTech", "Digital Marketing", "Entrepreneurship"]
+    },
+    {
+      "code": "SAID",
+      "name": "School of Architecture & Interior Design",
+      "faculty": "Architecture & Design",
+      "building": "Architecture Block",
+      "head": "Prof. K. Geetha",
+      "highlights": ["Sustainable Architecture", "Urban Planning", "Smart Campuses", "Interior Studios"]
+    }
+  ],
+  "researchAreas": [
+    {
+      "title": "Artificial Intelligence & Autonomous Systems",
+      "lead": "SRM AI Research Centre",
+      "description": "Advancing computer vision, large language models, robotics perception, and edge AI accelerators in collaboration with global industry partners.",
+      "image": "/images/research-lab.jpg"
+    },
+    {
+      "title": "Next-Gen Wireless & IoT Infrastructure",
+      "lead": "Centre for IoT & Smart Systems",
+      "description": "Developing low-power sensor networks, 5G/6G testbeds, and connected smart-campus monitoring pipelines across Kattankulathur.",
+      "image": "/images/tech-workshop.jpg"
+    },
+    {
+      "title": "Clean Energy & Sustainable Computing",
+      "lead": "Interdisciplinary Sustainability Lab",
+      "description": "Pioneering green hydrogen, microgrid optimization, electric vehicle batteries, and energy-efficient data center architectures.",
+      "image": "/images/campus-hero.jpg"
+    }
+  ],
+  "studentServices": [
+    {
+      "icon": "bi-calendar2-check",
+      "title": "Unified Event Registration",
+      "description": "Register once for workshops, hackathons, seminars, and certifications with instant confirmation reference IDs.",
+      "link": "/events"
+    },
+    {
+      "icon": "bi-calendar-week",
+      "title": "Academic Calendar & Schedules",
+      "description": "Track semester start dates, cycle tests, university exams, holidays, and major technical fests in one view.",
+      "link": "/calendar"
+    },
+    {
+      "icon": "bi-award",
+      "title": "Digital Participation Certificates",
+      "description": "Verified attendance records streamline certificate generation and OD (On-Duty) credit validation.",
+      "link": "/registration"
+    },
+    {
+      "icon": "bi-book",
+      "title": "Central Library & Digital Hub",
+      "description": "Access IEEE, Springer, ACM digital libraries, e-journals, and quiet collaborative study zones.",
+      "link": "/campus-life"
+    },
+    {
+      "icon": "bi-briefcase",
+      "title": "Career & Placement Support",
+      "description": "Connect with pre-placement training workshops, coding bootcamps, and mock technical interview drives.",
+      "link": "/events?category=Certification+Programme"
+    },
+    {
+      "icon": "bi-headset",
+      "title": "Student Helpdesk & Support",
+      "description": "Reach event coordinators, IT helpdesk, or the CampusConnect administration team for prompt assistance.",
+      "link": "/contact"
+    }
+  ]
+}

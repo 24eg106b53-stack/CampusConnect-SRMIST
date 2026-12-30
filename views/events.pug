@@ -1,0 +1,85 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") Academic Events
+      .d-flex.flex-wrap.justify-content-between.align-items-end.gap-3
+        div
+          h2.font-serif.fw-bold.mb-1 Academic Events &amp; Programmes
+          p.text-light.opacity-75.mb-0 Browse Technical Workshops, Seminars, Hackathons, Guest Lectures, and Certification Programmes across SRMIST.
+        .d-flex.gap-2
+          span.badge.bg-light.text-srm.px-3.py-2= `${totalCount} Total Events`
+          span.badge.badge-open.px-3.py-2= `${openCount} Open for Registration`
+
+  section.py-5
+    .container
+      // Search & Filter Card
+      .cc-card.p-4.mb-4
+        form.row.g-3.align-items-end(action="/events", method="GET")
+          .col-md-5
+            label.form-label.small.fw-semibold.text-muted(for="searchInput") Search Events
+            .input-group
+              span.input-group-text.bg-white: i.bi.bi-search
+              input#searchInput.form-control(type="text", name="q", value=searchQuery, placeholder="Title, department, venue, or ID...")
+          .col-md-3
+            label.form-label.small.fw-semibold.text-muted(for="categorySelect") Category
+            select#categorySelect.form-select(name="category")
+              each cat in categories
+                option(value=cat, selected=selectedCategory === cat)= cat
+          .col-md-2
+            label.form-label.small.fw-semibold.text-muted(for="statusSelect") Registration
+            select#statusSelect.form-select(name="status")
+              option(value="All", selected=selectedStatus === 'All') All Statuses
+              option(value="Open", selected=selectedStatus === 'Open') Open Only
+              option(value="Closed", selected=selectedStatus === 'Closed') Closed Only
+          .col-md-2.d-grid.gap-2
+            button.btn.btn-srm-primary(type="submit")
+              i.bi.bi-funnel.me-1
+              | Filter
+            if searchQuery || selectedCategory !== 'All' || selectedStatus !== 'All'
+              a.btn.btn-sm.btn-outline-secondary(href="/events") Reset
+
+      if events.length === 0
+        .cc-card.p-5.text-center
+          i.bi.bi-calendar-x.fs-1.text-muted.mb-3
+          h4.fw-bold.text-srm No matching academic events found
+          p.text-muted Try clearing your filters or searching with another keyword.
+          a.btn.btn-srm-primary(href="/events") View All Events
+      else
+        .row.g-4
+          each evt in events
+            .col-md-6.col-lg-4
+              .cc-card.cc-card-hover.h-100.d-flex.flex-column
+                .position-relative
+                  img.event-thumb(src=evt.image, alt=evt.name)
+                  span.badge.position-absolute.top-0.end-0.m-3(class=evt.status === 'Open' ? 'badge-open' : 'badge-closed')= evt.status
+                  span.badge.bg-srm.position-absolute.bottom-0.start-0.m-3= evt.id
+                .p-4.flex-grow-1.d-flex.flex-column
+                  .d-flex.justify-content-between.align-items-center.mb-2
+                    span.badge.badge-category= evt.category
+                    small.text-muted.fw-semibold= evt.displayDate
+                  h5.fw-bold.text-srm.mb-2= evt.name
+                  p.small.text-muted.mb-3= evt.description.length > 125 ? evt.description.slice(0, 125) + '...' : evt.description
+                  ul.list-unstyled.small.text-muted.mb-4
+                    li.mb-1
+                      i.bi.bi-building.text-srm.me-2
+                      | #{evt.department}
+                    li.mb-1
+                      i.bi.bi-geo-alt.text-srm.me-2
+                      | #{evt.venue}
+                    li.mb-1
+                      i.bi.bi-people.text-srm.me-2
+                      | Capacity: #{evt.registeredCount || 0} / #{evt.capacity}
+                    li
+                      i.bi.bi-clock-history.text-srm.me-2
+                      | Deadline: #{evt.displayDeadline}
+                  .mt-auto.d-flex.gap-2
+                    a.btn.btn-outline-srm.btn-sm.flex-grow-1(href=`/events/${evt.id}`) View Details
+                    if evt.status === 'Open'
+                      a.btn.btn-srm-primary.btn-sm.flex-grow-1(href=`/registration/${evt.id}`) Register
+                    else
+                      a.btn.btn-secondary.btn-sm.flex-grow-1(href=`/registration/${evt.id}`) Closed

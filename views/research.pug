@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") Research
+      h2.font-serif.fw-bold.mb-1 Research &amp; Innovation
+      p.text-light.opacity-75.mb-0 Interdisciplinary laboratories, publications, patents, and student-faculty innovation initiatives at SRMIST.
+
+  section.py-5
+    .container
+      .row.g-4.mb-5
+        each area in university.researchAreas
+          .col-lg-4
+            .cc-card.cc-card-hover.h-100.d-flex.flex-column
+              img.event-thumb(src=area.image, alt=area.title)
+              .p-4.flex-grow-1.d-flex.flex-column
+                span.badge.badge-category.align-self-start.mb-2= area.lead
+                h5.fw-bold.text-srm.mb-2= area.title
+                p.small.text-muted.mb-0= area.description
+
+      .cc-card.p-4.p-lg-5.bg-srm.text-white
+        .row.align-items-center.g-4
+          .col-lg-8
+            h3.font-serif.fw-bold.mb-2 Interested in Publishing or Joining a Research Lab?
+            p.text-light.opacity-75.mb-0 Attend the upcoming Research Methodology &amp; IEEE Publishing Seminar at TP Ganesan Auditorium to learn patent drafting, LaTeX workflows, and grant opportunities.
+          .col-lg-4.text-lg-end
+            a.btn.btn-gold.btn-lg(href="/events/EVT-2026-003") Explore Seminar &rarr;

@@ -1,0 +1,158 @@
+extends layout
+
+block content
+  // Hero Banner
+  section.hero-banner
+    img.hero-bg-img(src="/images/campus-hero.jpg", alt="SRM Institute of Science and Technology Kattankulathur Campus")
+    .hero-overlay
+    .container.hero-content
+      .row.align-items-center
+        .col-lg-8
+          span.hero-badge.mb-3
+            i.bi.bi-stars
+            | SRMIST Kattankulathur · Academic Engagement Portal
+          h2.hero-title.mb-3 Discover. Learn. Participate.
+          p.lead.text-light.opacity-90.mb-4(style="max-width: 620px;") Your unified gateway to SRMIST technical workshops, national hackathons, IEEE seminars, guest lectures, certifications, and the interactive 2025–2026 academic calendar.
+          .d-flex.flex-wrap.gap-3
+            a.btn.btn-gold.btn-lg.px-4(href="/events")
+              i.bi.bi-compass.me-2
+              | Explore Events
+            a.btn.btn-outline-light.btn-lg.px-4(href="/calendar")
+              i.bi.bi-calendar3.me-2
+              | Academic Calendar
+            a.btn.btn-light.btn-lg.px-4.text-srm.fw-semibold(href="/registration")
+              i.bi.bi-pencil-square.me-2
+              | Register Now
+
+  // Quick Stats Strip
+  section.hero-stats-bar
+    .container
+      .row.g-3
+        .col-6.col-lg-3
+          .stat-tile
+            .stat-num= stats.totalEvents
+            .stat-lbl Active Programmes
+        .col-6.col-lg-3
+          .stat-tile
+            .stat-num= stats.openEvents
+            .stat-lbl Open Registrations
+        .col-6.col-lg-3
+          .stat-tile
+            .stat-num= stats.departments
+            .stat-lbl Core Departments
+        .col-6.col-lg-3
+          .stat-tile
+            .stat-num= `${stats.totalSeats}+`
+            .stat-lbl Total Student Seats
+
+  // Announcements & Upcoming Events Side-by-Side (Enhanced Week 4 Wireframe)
+  section.py-5
+    .container
+      .row.g-4
+        // Latest Announcements
+        .col-lg-6
+          .cc-card.p-4.h-100
+            .section-header-bar
+              h3
+                i.bi.bi-megaphone-fill.text-srm.me-2
+                | Latest Announcements
+              a.btn.btn-sm.btn-outline-srm(href="/announcements") View All &rarr;
+            each item in announcements
+              .announcement-row
+                .d-flex.justify-content-between.align-items-start.gap-3
+                  div
+                    .d-flex.align-items-center.gap-2.mb-1
+                      span.badge.badge-category= item.category
+                      small.text-muted= item.date
+                    a.fw-semibold.text-decoration-none.text-dark(href=item.link)= item.title
+                    p.small.text-muted.mb-0.mt-1= item.summary
+                  a.btn.btn-sm.btn-light.flex-shrink-0(href=item.link, aria-label="Read announcement")
+                    i.bi.bi-arrow-right
+
+        // Upcoming Academic Events
+        .col-lg-6
+          .cc-card.p-4.h-100
+            .section-header-bar
+              h3
+                i.bi.bi-calendar-event-fill.text-srm.me-2
+                | Upcoming Academic Events
+              a.btn.btn-sm.btn-outline-srm(href="/events") View All &rarr;
+            each evt in upcomingEvents
+              .d-flex.align-items-start.gap-3.py-3.border-bottom
+                .date-chip
+                  .month= evt.monthShort
+                  .day= evt.dayNumber
+                .flex-grow-1
+                  .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.mb-1
+                    span.badge.badge-category= evt.category
+                    span.badge(class=evt.status === 'Open' ? 'badge-open' : 'badge-closed')= evt.status
+                  h6.fw-bold.mb-1
+                    a.text-decoration-none.text-srm(href=`/events/${evt.id}`)= evt.name
+                  .small.text-muted.mb-2
+                    i.bi.bi-geo-alt.me-1
+                    | #{evt.venue}
+                    span.mx-2 ·
+                    i.bi.bi-people.me-1
+                    | #{evt.capacity} Seats
+                  .d-flex.gap-2
+                    a.btn.btn-sm.btn-outline-srm(href=`/events/${evt.id}`) View Details
+                    if evt.status === 'Open'
+                      a.btn.btn-sm.btn-srm-primary(href=`/registration/${evt.id}`) Register
+            .pt-3.text-end
+              a.small.fw-semibold.text-srm.text-decoration-none(href="/calendar")
+                i.bi.bi-calendar-week.me-1
+                | Explore full 2025–2026 Academic Calendar &rarr;
+
+  // Explore Our Academic Community (6 Cards)
+  section.pb-5
+    .container
+      .text-center.mb-4
+        span.text-uppercase.fw-bold.small.text-gold-dark(style="letter-spacing:1.2px;") One Unified Campus Portal
+        h2.font-serif.fw-bold.text-srm.mt-1 Explore Our Academic Community
+        p.text-muted.mx-auto(style="max-width: 600px;") Navigate every pillar of SRM Institute of Science and Technology through a single, responsive, always-up-to-date web portal.
+      .row.g-4
+        .col-md-6.col-lg-4
+          a.cc-card.cc-card-hover.community-card(href="/academics")
+            .community-icon-wrap: i.bi.bi-book-half
+            h5.fw-bold.text-srm Academics
+            p.small.text-muted.mb-0 Explore SRMIST faculties, engineering departments, Tech Park labs, and curriculum highlights.
+        .col-md-6.col-lg-4
+          a.cc-card.cc-card-hover.community-card(href="/research")
+            .community-icon-wrap: i.bi.bi-cpu
+            h5.fw-bold.text-srm Research
+            p.small.text-muted.mb-0 Discover AI, robotics, wireless IoT, and sustainable computing research labs.
+        .col-md-6.col-lg-4
+          a.cc-card.cc-card-hover.community-card(href="/campus-life")
+            .community-icon-wrap: i.bi.bi-people-fill
+            h5.fw-bold.text-srm Campus Life
+            p.small.text-muted.mb-0 Central Library, TP Ganesan Auditorium, Aaruush, Milan, and student clubs.
+        .col-md-6.col-lg-4
+          a.cc-card.cc-card-hover.community-card(href="/events")
+            .community-icon-wrap: i.bi.bi-calendar2-event
+            h5.fw-bold.text-srm Academic Events
+            p.small.text-muted.mb-0 Filter workshops, hackathons, seminars, guest lectures, and certification programmes.
+        .col-md-6.col-lg-4
+          a.cc-card.cc-card-hover.community-card(href="/calendar")
+            .community-icon-wrap: i.bi.bi-calendar-month
+            h5.fw-bold.text-srm Academic Calendar
+            p.small.text-muted.mb-0 Interactive Odd &amp; Even semester timeline with cycle tests, exams, and `.ics` export.
+        .col-md-6.col-lg-4
+          a.cc-card.cc-card-hover.community-card(href="/student-services")
+            .community-icon-wrap: i.bi.bi-award-fill
+            h5.fw-bold.text-srm Student Services
+            p.small.text-muted.mb-0 Streamlined registration, participation records, career support, and campus helpdesk.
+
+  // Campus Spotlight Banner
+  section.pb-5
+    .container
+      .cc-card.overflow-hidden
+        .row.g-0.align-items-center
+          .col-lg-6
+            img.w-100.h-100(src="/images/hackathon.jpg", alt="Students coding at SRM Innovation Centre Hackathon", style="min-height: 290px; object-fit: cover;")
+          .col-lg-6.p-4.p-lg-5
+            span.badge.badge-open.mb-2 Flagship 2026 Event
+            h3.font-serif.fw-bold.text-srm.mb-3 SRM AI &amp; Agentic Innovation Hackathon
+            p.text-muted.mb-4 Collaborate across departments in a 24-hour innovation sprint at the Tech Park Innovation Centre. Compete for INR 1,50,000 in prizes, mentorship, and incubation opportunities.
+            .d-flex.flex-wrap.gap-2
+              a.btn.btn-srm-primary(href="/events/EVT-2026-002") View Event Details
+              a.btn.btn-outline-srm(href="/registration/EVT-2026-002") Register Team Now

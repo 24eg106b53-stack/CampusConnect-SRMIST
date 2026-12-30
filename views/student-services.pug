@@ -1,0 +1,22 @@
+extends layout
+
+block content
+  section.page-banner
+    .container
+      nav(aria-label="breadcrumb")
+        ol.breadcrumb.small.mb-2
+          li.breadcrumb-item: a(href="/") Home
+          li.breadcrumb-item.active(aria-current="page") Student Services
+      h2.font-serif.fw-bold.mb-1 Student Services &amp; Support
+      p.text-light.opacity-75.mb-0 Everything students need to participate in academic life, register smoothly, and access SRMIST resources.
+
+  section.py-5
+    .container
+      .row.g-4
+        each svc in university.studentServices
+          .col-md-6.col-lg-4
+            .cc-card.cc-card-hover.p-4.h-100.d-flex.flex-column
+              .community-icon-wrap.mb-3: i.bi(class=svc.icon)
+              h5.fw-bold.text-srm.mb-2= svc.title
+              p.small.text-muted.mb-4.flex-grow-1= svc.description
+              a.btn.btn-sm.btn-outline-srm.align-self-start(href=svc.link) Access Service &rarr;
