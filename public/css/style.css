@@ -473,3 +473,24 @@ html, body {
   .cal-day { min-height: 54px; padding: 0.2rem; }
   .cal-pill { font-size: 0.56rem; }
 }
+
+/* Simplified homepage */
+.site-masthead {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--srm-border);
+}
+.brand-logo { width: 54px; height: 54px; }
+.brand-title { font-size: 1.25rem; }
+.brand-subtitle { font-size: 0.78rem; }
+.srm-navbar { background: var(--srm-blue); box-shadow: none; }
+.srm-navbar .nav-link { font-size: 0.82rem; padding: 0.45rem 0.55rem !important; }
+.hero-banner { min-height: 330px; }
+.hero-bg-img { opacity: 0.28; }
+.hero-overlay {
+  background: linear-gradient(100deg, rgba(6,34,68,.96), rgba(11,60,116,.82));
+}
+.hero-content { padding: 3rem 0; }
+.hero-title { font-size: clamp(2rem, 4vw, 3rem); }
+.cc-card { border-radius: 8px; box-shadow: none; }
+.section-header-bar h3 { font-size: 1.05rem; }
+.footer-bottom { padding: 0.65rem 0; }
