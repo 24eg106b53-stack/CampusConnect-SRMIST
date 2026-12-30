@@ -17,12 +17,14 @@
 
 html, body {
   min-height: 100%;
+  overflow-x: hidden;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--srm-bg);
   color: var(--srm-text);
   display: flex;
   flex-direction: column;
 }
+.min-w-0 { min-width: 0; }
 
 .font-serif {
   font-family: 'Playfair Display', Georgia, serif;
@@ -358,7 +360,7 @@ html, body {
 /* Interactive Calendar Grid */
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
 }
 .cal-weekday {
@@ -368,9 +370,12 @@ html, body {
   color: var(--srm-muted);
   text-transform: uppercase;
   padding: 0.4rem 0;
+  min-width: 0;
 }
 .cal-day {
   min-height: 78px;
+  min-width: 0;
+  overflow: hidden;
   background: #fff;
   border: 1px solid var(--srm-border);
   border-radius: 8px;
@@ -459,8 +464,11 @@ html, body {
 .announcement-row:last-child { border-bottom: none; }
 
 @media (max-width: 767.98px) {
-  .brand-title { font-size: 1.15rem; }
-  .hero-content { padding: 3rem 0; }
+  .brand-logo { width: 48px; height: 48px; }
+  .brand-title { font-size: 1.05rem; line-height: 1.2; }
+  .brand-subtitle { font-size: 0.74rem; }
+  .hero-content { padding: 2.5rem 0; }
+  .hero-title { font-size: 1.85rem; }
   .hero-stats-bar { margin-top: 1rem; }
   .cal-day { min-height: 54px; padding: 0.2rem; }
   .cal-pill { font-size: 0.56rem; }
