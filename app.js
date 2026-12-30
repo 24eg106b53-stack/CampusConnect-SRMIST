@@ -1,5 +1,7 @@
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
+const pug = require('pug');
 
 const pageRoutes = require('./routes/pageRoutes');
 const eventRoutes = require('./routes/eventRoutes');
@@ -8,14 +10,24 @@ const { getUniversity } = require('./models/dataStore');
 
 const app = express();
 
-// View engine setup (Pug)
+function resolveDir(folder) {
+  const candidates = [
+    path.resolve(__dirname, folder),
+    path.resolve(process.cwd(), folder),
+    path.resolve(__dirname, '..', '..', folder)
+  ];
+  return candidates.find((p) => fs.existsSync(p)) || candidates[0];
+}
+
+// View engine setup (explicitly bound for Netlify serverless bundling compatibility)
+app.engine('pug', pug.__express);
 app.set('view engine', 'pug');
-app.set('views', path.resolve(__dirname, 'views'));
+app.set('views', resolveDir('views'));
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use(express.static(path.resolve(__dirname, 'public')));
+app.use(express.static(resolveDir('public')));
 
 // Shared template locals
 app.use((req, res, next) => {
