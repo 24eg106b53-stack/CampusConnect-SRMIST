@@ -9,5 +9,8 @@ block content
         p.text-muted.mb-4= message || 'The page or academic event you requested could not be found.'
         .d-flex.flex-wrap.justify-content-center.gap-2
           a.btn.btn-srm-primary(href=ctaLink || '/')= ctaText || 'Back to Home'
-          a.btn.btn-outline-srm(href="/events") Browse Academic Events
+          if ctaLink !== '/events'
+            a.btn.btn-outline-srm(href="/events") Browse Academic Events
+          else
+            a.btn.btn-outline-srm(href="/") Back to Home
           a.btn.btn-outline-secondary(href="/contact") Contact Support
